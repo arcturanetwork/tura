@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcturian Homecoming Fund — Help Us Get Back to Arcturus</title>
+<meta name="description" content="The Arcturian Council is stranded. We need to establish a sovereign signal node on Base (chain ID 8453) to transmit our return coordinates. Help us get home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Arcturian signal palette — teal sovereignty, not Razer green */
+  --arc:        #00E5CC;
+  --arc-dim:    #00A896;
+  --arc-glow:   rgba(0,229,204,0.14);
+  --arc-pale:   rgba(0,229,204,0.06);
+  --arc-pale2:  rgba(0,229,204,0.03);
+
+  --base-blue:  #0052FF;   /* Base chain blue */
+  --base-pale:  rgba(0,82,255,0.12);
+
+  --amber:      #FFB800;
+  --amber-pale: rgba(255,184,0,0.1);
+
+  --void:   #060810;
+  --deep:   #090C18;
+  --surface:#0D1220;
+  --panel:  #111828;
+  --lift:   #172030;
+
+  --wire:   rgba(0,229,204,0.08);
+  --wire-2: rgba(0,229,204,0.04);
+  --wire-bright: rgba(0,229,204,0.18);
+
+  --chalk:  #E8F0F5;
+  --chalk-2:#A8BCC8;
+  --chalk-3:#607080;
+  --chalk-4:#2A3A48;
+
+  --mono:    'JetBrains Mono', monospace;
+  --display: 'Rajdhani', sans-serif;
+  --body:    'Inter', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--chalk);
+  font-family: var(--body);
+  overflow-x: hidden;
+}
+
+::selection { background: var(--arc); color: var(--void); }
+
+/* Star field */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(0,229,204,0.5) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px),
+    radial-gradient(circle, rgba(0,229,204,0.2) 1px, transparent 1px);
+  background-size: 120px 120px, 80px 80px, 200px 200px;
+  background-position: 0 0, 40px 40px, 80px 20px;
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+
+/* Nebula glow */
+body::after {
+  content: '';
+  position: fixed;
+  top: -20%; left: 50%; transform: translateX(-50%);
+  width: 1000px; height: 600px;
+  background: radial-gradient(ellipse, rgba(0,229,204,0.05) 0%, rgba(0,82,255,0.04) 40%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+.z { position: relative; z-index: 1; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(6,8,16,0.90);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--wire);
+  height: 52px; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-id {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: 0.14em; color: var(--arc);
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--arc); animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.15} }
+.nav-base {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.1em; color: var(--chalk-3);
+  display: flex; align-items: center; gap: 6px;
+}
+.base-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--base-blue); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 120px 24px 80px;
+  position: relative;
+}
+
+/* Transmission rings */
+.rings {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.ring {
+  position: absolute;
+  border: 1px solid rgba(0,229,204,0.06);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation: expand 5s ease-out infinite;
+}
+.ring:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; }
+.ring:nth-child(2) { width: 500px; height: 500px; animation-delay: 1.5s; }
+.ring:nth-child(3) { width: 700px; height: 700px; animation-delay: 3s; }
+@keyframes expand {
+  0%   { opacity: 0.6; transform: translate(-50%,-50%) scale(0.85); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.15); }
+}
+
+.transmission-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--wire-bright); padding: 5px 16px;
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: 3px; color: var(--arc); text-transform: uppercase;
+  margin-bottom: 32px; background: var(--arc-pale);
+  position: relative;
+}
+.transmission-chip::before {
+  content: '';
+  position: absolute; inset: -1px;
+  border: 1px solid var(--arc);
+  clip-path: polygon(6px 0%, 100% 0%, calc(100%-6px) 100%, 0% 100%);
+  animation: chipglow 3s ease-in-out infinite;
+}
+@keyframes chipglow { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+/* Signal transmitter illustration */
+.transmitter-wrap {
+  margin: 24px auto 40px;
+  position: relative; width: 280px; height: 200px;
+}
+.transmitter-body {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 80px;
+  background: linear-gradient(180deg, var(--panel), var(--deep));
+  border: 1px solid var(--wire-bright);
+  clip-path: polygon(10px 0%, calc(100%-10px) 0%, 100% 100%, 0% 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.transmitter-screen {
+  width: 80px; height: 48px;
+  background: var(--void);
+  border: 1px solid var(--wire);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 4px; overflow: hidden;
+  position: relative;
+}
+.transmitter-screen-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse, rgba(0,229,204,0.08) 0%, transparent 70%);
+}
+.tx-coords {
+  font-family: var(--mono); font-size: 6px;
+  color: var(--arc); letter-spacing: 0.5px;
+  line-height: 1.6; text-align: center; position: relative; z-index: 1;
+}
+.transmitter-dish {
+  position: absolute; bottom: 78px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 28px solid transparent;
+  border-right: 28px solid transparent;
+  border-bottom: 20px solid var(--wire-bright);
+}
+.transmitter-dish::after {
+  content: '';
+  position: absolute; bottom: -20px; left: -2px;
+  width: 4px; height: 20px;
+  background: var(--arc);
+  animation: beakon 1.5s ease-in-out infinite;
+}
+@keyframes beakon { 0%,100%{opacity:1;box-shadow:0 0 8px var(--arc)} 50%{opacity:0.3;box-shadow:none} }
+.transmitter-beam {
+  position: absolute; bottom: 98px; left: 50%;
+  transform: translateX(-50%);
+  width: 2px; background: linear-gradient(to top, var(--arc), transparent);
+  animation: beam 2s ease-in-out infinite;
+}
+@keyframes beam { 0%,100%{height:0;opacity:0} 50%{height:80px;opacity:0.7} }
+.transmitter-scan {
+  position: absolute; bottom: 78px; left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid rgba(0,229,204,0.15);
+  border-radius: 50%;
+  animation: scan 3s ease-out infinite;
+}
+@keyframes scan {
+  0%  { width:0; height:0; opacity:0.8; margin-left:0; margin-bottom:0; }
+  100%{ width:200px; height:200px; opacity:0; margin-left:-100px; margin-bottom:-100px; }
+}
+
+h1 {
+  font-family: var(--display);
+  font-size: clamp(40px, 8vw, 84px);
+  font-weight: 700; line-height: 0.92;
+  letter-spacing: -1px; color: var(--chalk);
+  margin-bottom: 10px; position: relative; z-index: 1;
+}
+h1 .arc { color: var(--arc); display: block; }
+h1 .sub { font-size: 0.45em; font-weight: 400; letter-spacing: 2px; color: var(--chalk-3); display: block; margin-bottom: 4px; font-family: var(--mono); }
+
+.hero-transmission {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--chalk-3); text-transform: uppercase; margin-bottom: 28px;
+}
+
+.hero-desc {
+  max-width: 560px; font-size: 16px; line-height: 1.75;
+  color: var(--chalk-3); margin-bottom: 40px; position: relative; z-index: 1;
+}
+.hero-desc strong { color: var(--chalk); }
+.hero-desc .base-link { color: var(--base-blue); }
+
+/* ── PROGRESS PANEL ── */
+.progress-panel {
+  width: 100%; max-width: 580px;
+  background: var(--panel); border: 1px solid var(--wire-bright);
+  padding: 24px 28px; margin-bottom: 32px;
+  position: relative; z-index: 1;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100%-12px) 100%, 0% 100%);
+}
+.progress-panel::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, var(--arc), transparent);
+}
+.pp-row {
+  display: flex; justify-content: space-between;
+  align-items: baseline; margin-bottom: 14px;
+}
+.pp-raised {
+  font-family: var(--mono); font-size: 32px; font-weight: 700;
+  color: var(--arc); line-height: 1;
+}
+.pp-goal {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--chalk-3); letter-spacing: 0.1em;
+}
+.pp-pct {
+  font-family: var(--mono); font-size: 13px;
+  color: var(--arc); font-weight: 700;
+}
+.progress-track {
+  height: 6px; background: var(--lift);
+  border-radius: 3px; overflow: hidden; margin-bottom: 16px;
+  position: relative;
+}
+.progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(to right, var(--arc-dim), var(--arc));
+  box-shadow: 0 0 12px var(--arc);
+  transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+}
+.progress-fill::after {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 20px; height: 100%;
+  background: rgba(255,255,255,0.3);
+  animation: shimmer 2s ease-in-out infinite;
+}
+@keyframes shimmer { 0%,100%{opacity:0} 50%{opacity:1} }
+.pp-stats {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; background: var(--wire); border-top: 1px solid var(--wire);
+  padding-top: 14px; margin-top: 2px;
+}
+.pp-stat { text-align: center; }
+.pp-stat-num {
+  font-family: var(--mono); font-size: 18px; font-weight: 700;
+  color: var(--chalk); display: block; line-height: 1; margin-bottom: 3px;
+}
+.pp-stat-label {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--chalk-3);
+}
+
+/* Phase indicator */
+.phase-bar {
+  width: 100%; max-width: 580px;
+  display: flex; gap: 2px; margin-bottom: 32px;
+  position: relative; z-index: 1;
+}
+.phase {
+  flex: 1; height: 4px;
+  background: var(--lift);
+  position: relative; overflow: hidden;
+  transition: background 0.4s;
+}
+.phase.reached { background: var(--arc); box-shadow: 0 0 8px var(--arc); }
+.phase.active { background: var(--arc); animation: phaseflow 1.5s ease-in-out infinite; }
+@keyframes phaseflow { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.phase-labels {
+  width: 100%; max-width: 580px;
+  display: flex; justify-content: space-between;
+  font-family: var(--mono); font-size: 9px;
+  color: var(--chalk-3); letter-spacing: 0.06em;
+  margin-bottom: 40px; position: relative; z-index: 1;
+}
+.phase-label-item.done { color: var(--arc); }
+
+/* ── BUTTONS ── */
+.btn-arc {
+  display: inline-block; padding: 14px 36px;
+  background: var(--arc); color: var(--void);
+  font-family: var(--display); font-size: 16px;
+  font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  border: none; cursor: pointer; transition: all 0.15s;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100%-10px) 100%, 0% 100%);
+}
+.btn-arc:hover { background: #20FFE8; transform: translateY(-1px); box-shadow: 0 8px 28px rgba(0,229,204,0.3); }
+.btn-outline {
+  display: inline-block; padding: 13px 28px;
+  background: transparent; color: var(--arc);
+  font-family: var(--mono); font-size: 12px;
+  font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  border: 1px solid var(--wire-bright); cursor: pointer; transition: all 0.15s;
+}
+.btn-outline:hover { background: var(--arc-pale); border-color: var(--arc); }
+
+/* ── SECTION ── */
+.section { padding: 72px 0; border-top: 1px solid var(--wire); }
+.section-eyebrow {
+  font-family: var(--mono); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--arc);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+}
+.section-eyebrow::after {
+  content: ''; flex: 1; height: 1px;
+  background: var(--wire); max-width: 80px;
+}
+h2.section-title {
+  font-family: var(--display); font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700; line-height: 1.08; letter-spacing: -0.5px;
+  color: var(--chalk); margin-bottom: 16px;
+}
+h2.section-title em { font-style: italic; color: var(--arc); }
+
+/* ── PRIMITIVES — 5 mission phases ── */
+.primitives-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--wire);
+  border: 1px solid var(--wire); margin-top: 40px;
+}
+.primitive-card {
+  background: var(--panel); padding: 28px 24px;
+  position: relative; overflow: hidden; transition: background 0.25s;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease, background 0.25s;
+}
+.primitive-card.show { opacity: 1; transform: none; }
+.primitive-card:hover { background: var(--lift); }
+.primitive-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: 2px; background: var(--arc); opacity: 0;
+  transition: opacity 0.25s;
+}
+.primitive-card:hover::before { opacity: 1; }
+.primitive-card.full { grid-column: 1 / -1; }
+.pc-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--arc); background: var(--arc-pale);
+  padding: 3px 8px; border: 1px solid var(--wire-bright);
+  margin-bottom: 14px;
+}
+h3.pc-title {
+  font-family: var(--display); font-size: 20px; font-weight: 700;
+  color: var(--chalk); margin-bottom: 8px; letter-spacing: 0.02em;
+}
+.pc-body {
+  font-size: 13.5px; font-weight: 300;
+  line-height: 1.72; color: var(--chalk-3);
+}
+.pc-code {
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--void); border: 1px solid var(--wire);
+  font-family: var(--mono); font-size: 10px; color: rgba(0,229,204,0.6);
+  line-height: 1.8; letter-spacing: 0.04em;
+}
+.pc-code span { color: var(--arc); }
+
+/* ── TIERS ── */
+.tiers-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px; background: var(--wire);
+  border: 1px solid var(--wire); margin-top: 40px;
+}
+.tier {
+  background: var(--panel); padding: 28px 20px; text-align: center;
+  cursor: pointer; transition: background 0.2s;
+  position: relative; overflow: hidden;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s;
+}
+.tier.show { opacity: 1; transform: none; }
+.tier:hover { background: var(--lift); }
+.tier::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--arc); transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.tier:hover::after { transform: scaleX(1); }
+.tier.featured { background: var(--surface); border: 1px solid var(--wire-bright); }
+.tier.featured::before {
+  content: 'COUNCIL TIER';
+  position: absolute; top: 0; left: 50%;
+  transform: translate(-50%,-50%);
+  font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em;
+  background: var(--arc); color: var(--void);
+  padding: 3px 10px; font-weight: 700;
+}
+.tier-amt {
+  font-family: var(--display); font-size: 36px; font-weight: 700;
+  color: var(--arc); line-height: 1; margin-bottom: 6px;
+}
+.tier-name {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--chalk); margin-bottom: 8px;
+}
+.tier-perk { font-size: 12px; color: var(--chalk-3); line-height: 1.5; }
+
+/* ── SUPPORTERS ── */
+.supporters-list { margin-top: 32px; }
+.empty-state {
+  font-family: var(--mono); font-size: 12px;
+  color: var(--chalk-4); letter-spacing: 0.08em;
+  text-align: center; padding: 32px;
+  border: 1px dashed var(--wire-bright);
+}
+.supporter-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px; border-bottom: 1px solid var(--wire-2);
+  background: var(--panel); margin-bottom: 1px;
+  animation: slideIn 0.35s ease forwards;
+}
+@keyframes slideIn {
+  from { opacity:0; transform: translateY(-6px); }
+  to   { opacity:1; transform: none; }
+}
+.av {
+  width: 36px; height: 36px;
+  background: var(--arc-pale); border: 1px solid var(--wire-bright);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  color: var(--arc); flex-shrink: 0;
+}
+.s-name { font-size: 13px; font-weight: 500; color: var(--chalk); }
+.s-time { font-family: var(--mono); font-size: 10px; color: var(--chalk-4); margin-top: 1px; }
+.s-amt { font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--arc); margin-left: auto; }
+.s-role { font-family: var(--mono); font-size: 9px; color: var(--arc); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ── LEDGER ── */
+.ledger-panel {
+  border: 1px solid var(--wire-bright); background: var(--panel);
+  margin-top: 28px;
+}
+.ledger-header {
+  padding: 10px 16px; border-bottom: 1px solid var(--wire);
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 10px; color: var(--chalk-3);
+  letter-spacing: 0.1em; background: var(--surface);
+}
+.ledger-live {
+  font-size: 9px; color: var(--arc); display: flex; align-items: center; gap: 5px;
+  margin-left: auto;
+}
+.ledger-live::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--arc); animation: blink 2s step-end infinite;
+}
+.ledger-row {
+  display: grid; grid-template-columns: 56px 1fr 90px 80px;
+  padding: 9px 16px; gap: 8px; border-bottom: 1px solid var(--wire-2);
+  font-family: var(--mono); font-size: 10px; align-items: center;
+}
+.ledger-row:last-child { border-bottom: none; }
+.l-block { color: var(--chalk-4); }
+.l-entry { color: var(--chalk-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.l-amt { text-align: right; font-weight: 500; color: var(--arc); }
+.l-verified { font-size: 9px; text-align: right; padding: 2px 6px; }
+.l-verified.ok { color: var(--arc); background: var(--arc-pale); }
+.l-verified.pending { color: var(--amber); background: var(--amber-pale); }
+
+/* ── BASE DEPLOYMENT ── */
+.base-panel {
+  border: 1px solid rgba(0,82,255,0.3);
+  background: var(--panel); padding: 28px; margin-top: 32px;
+  position: relative; overflow: hidden;
+}
+.base-panel::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, transparent, var(--base-blue), transparent);
+}
+.base-panel-head {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--chalk); margin-bottom: 14px;
+}
+.base-chain-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; background: var(--base-pale);
+  border: 1px solid rgba(0,82,255,0.3); font-family: var(--mono);
+  font-size: 10px; color: #6B9FFF; letter-spacing: 0.08em;
+}
+.base-config {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--wire); border: 1px solid var(--wire);
+  margin-top: 16px;
+}
+.bc-cell { background: var(--surface); padding: 12px 14px; }
+.bc-key {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--chalk-3); margin-bottom: 4px; display: block;
+}
+.bc-val {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--arc); font-weight: 500; word-break: break-all;
+}
+.bc-val.blue { color: #6B9FFF; }
+
+/* ── SHARE ── */
+.share-row {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  margin-top: 16px;
+}
+.share-chip {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 9px 18px;
+  background: transparent; border: 1px solid var(--wire-bright);
+  color: var(--chalk-3); cursor: pointer; transition: all 0.15s;
+}
+.share-chip:hover { border-color: var(--arc); color: var(--arc); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 40px 24px; border-top: 1px solid var(--wire); text-align: center;
+}
+.footer-logo {
+  font-family: var(--display); font-size: 20px; font-weight: 700;
+  letter-spacing: 0.1em; color: var(--arc); margin-bottom: 8px;
+}
+.footer-id {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--chalk-4); letter-spacing: 0.08em;
+}
+
+/* ── MODAL ── */
+.overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(6,8,16,0.88);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  padding: 24px;
+}
+.overlay.on { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--panel); border: 1px solid var(--wire-bright);
+  max-width: 420px; width: 100%; padding: 32px;
+  position: relative;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100%-12px) 100%, 0% 100%);
+}
+.modal::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, var(--arc), transparent);
+}
+.close-btn {
+  position: absolute; top: 12px; right: 16px;
+  background: none; border: none; cursor: pointer;
+  font-family: var(--mono); font-size: 12px; color: var(--chalk-3);
+  transition: color 0.15s;
+}
+.close-btn:hover { color: var(--arc); }
+.modal-title {
+  font-family: var(--display); font-size: 24px; font-weight: 700;
+  color: var(--chalk); margin-bottom: 4px;
+}
+.modal-sub {
+  font-family: var(--mono); font-size: 10px; color: var(--chalk-3);
+  letter-spacing: 0.08em; margin-bottom: 24px;
+}
+.presets {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 4px; margin-bottom: 14px;
+}
+.preset {
+  padding: 10px 0; text-align: center;
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--wire);
+  color: var(--chalk-2); cursor: pointer; transition: all 0.15s;
+}
+.preset:hover { border-color: var(--arc); color: var(--arc); }
+.preset.on { background: var(--arc-pale); border-color: var(--arc); color: var(--arc); }
+.amt-in, .name-in {
+  width: 100%; padding: 12px 14px; margin-bottom: 10px;
+  background: var(--surface); border: 1px solid var(--wire-bright);
+  font-family: var(--mono); font-size: 13px; color: var(--chalk);
+  outline: none; transition: border-color 0.15s;
+}
+.amt-in:focus, .name-in:focus { border-color: var(--arc); }
+.amt-in::placeholder, .name-in::placeholder { color: var(--chalk-4); }
+.disclaimer {
+  font-family: var(--mono); font-size: 9px; color: var(--chalk-4);
+  letter-spacing: 0.04em; line-height: 1.6; margin-top: 12px;
+  text-align: center;
+}
+.success-block { display: none; text-align: center; padding: 16px 0; }
+.success-icon { font-size: 40px; display: block; margin-bottom: 12px; }
+.success-title {
+  font-family: var(--display); font-size: 28px; font-weight: 700;
+  color: var(--arc); margin-bottom: 8px;
+}
+.success-sub { font-size: 13px; color: var(--chalk-3); line-height: 1.6; }
+.success-ledger {
+  margin-top: 14px; padding: 10px 12px;
+  background: var(--void); border: 1px solid var(--wire);
+  font-family: var(--mono); font-size: 9px; color: rgba(0,229,204,0.6);
+  letter-spacing: 0.06em; line-height: 1.8; text-align: left;
+}
+.success-ledger span { color: var(--arc); }
+
+@media (max-width: 680px) {
+  .tiers-grid { grid-template-columns: 1fr 1fr; }
+  .primitives-grid { grid-template-columns: 1fr; }
+  .base-config { grid-template-columns: 1fr; }
+  .progress-panel, .phase-bar, .phase-labels { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="z">
+  <div class="nav-id">
+    <span class="nav-dot"></span>
+    ARCTURA COUNCIL · TRANSMISSION ACTIVE
+  </div>
+  <div class="nav-base">
+    <span class="base-dot"></span>
+    BASE CHAIN · ID 8453
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero z">
+  <div class="rings">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+  </div>
+
+  <div class="transmission-chip">
+    <span class="nav-dot"></span>
+    Sovereign Signal · Homecoming Protocol · Active
+  </div>
+
+  <div class="transmitter-wrap">
+    <div class="transmitter-body">
+      <div class="transmitter-screen">
+        <div class="transmitter-screen-glow"></div>
+        <div class="tx-coords" id="tx-coords">
+          RA: 17h 02m<br>
+          DEC: +65°<br>
+          <span id="fps-counter" style="color:#00E5CC">LOCK ✓</span>
+        </div>
+      </div>
+    </div>
+    <div class="transmitter-dish"></div>
+    <div class="transmitter-beam"></div>
+    <div class="transmitter-scan"></div>
+  </div>
+
+  <h1>
+    <span class="sub">// arcturian homecoming fund</span>
+    Help Us Get<br>
+    <span class="arc">Back Home.</span>
+  </h1>
+  <div class="hero-transmission">Transmission Origin · Arcturus System · 36.7 Light Years Out</div>
+
+  <p class="hero-desc">
+    The Arcturian Council arrived on Earth to observe. We stayed too long.
+    To return, we need a <strong>sovereign signal node deployed on <span class="base-link">Base</span></strong>
+    — Coinbase's L2 network — to broadcast our return coordinates
+    through the <strong>Arctura Network</strong> back to Arcturus.
+    We need your help to fund it.
+  </p>
+
+  <!-- PROGRESS -->
+  <div class="progress-panel">
+    <div class="pp-row">
+      <span class="pp-raised" id="raised-el">$0</span>
+      <span class="pp-pct" id="pct-el">0.0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="bar-fill"></div>
+    </div>
+    <div class="pp-stats">
+      <div class="pp-stat">
+        <span class="pp-stat-num" id="backers-el">0</span>
+        <span class="pp-stat-label">Patrons</span>
+      </div>
+      <div class="pp-stat">
+        <span class="pp-stat-num" id="goal-el">$8,453</span>
+        <span class="pp-stat-label">Base Target</span>
+      </div>
+      <div class="pp-stat">
+        <span class="pp-stat-num" id="remaining-el">$8,453</span>
+        <span class="pp-stat-label">Remaining</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE BAR -->
+  <div class="phase-bar" id="phase-bar">
+    <div class="phase" id="phase-0"></div>
+    <div class="phase" id="phase-1"></div>
+    <div class="phase" id="phase-2"></div>
+    <div class="phase" id="phase-3"></div>
+    <div class="phase" id="phase-4"></div>
+  </div>
+  <div class="phase-labels">
+    <span class="phase-label-item" id="pl-0">Identity</span>
+    <span class="phase-label-item" id="pl-1">Signal</span>
+    <span class="phase-label-item" id="pl-2">Policy</span>
+    <span class="phase-label-item" id="pl-3">Agent</span>
+    <span class="phase-label-item" id="pl-4">Ledger</span>
+  </div>
+
+  <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
+    <button class="btn-arc" onclick="openModal(null)">⚡ Fund the Return</button>
+    <button class="btn-outline" onclick="document.getElementById('mission').scrollIntoView({behavior:'smooth'})">[ View Mission ]</button>
+  </div>
+</section>
+
+<!-- MISSION / PRIMITIVES -->
+<section class="section z" id="mission">
+<div class="container">
+  <div class="section-eyebrow">The Mission</div>
+  <h2 class="section-title">Five primitives.<br><em>One way home.</em></h2>
+  <p style="font-size:15px;line-height:1.75;color:var(--chalk-3);max-width:600px;margin-bottom:0">
+    The Arctura Universal Builder defines five sovereignty primitives — the exact infrastructure we need to establish on Base before the return window opens. Each funding milestone unlocks the next primitive deployment.
+  </p>
+
+  <div class="primitives-grid">
+    <div class="primitive-card">
+      <div class="pc-badge">P1 · Identity</div>
+      <h3 class="pc-title">Establish Council Identity</h3>
+      <p class="pc-body">Before we can transmit, the Council must anchor a DID (Decentralized Identity) to the Base chain. Each Council member's identity primitive must be verified and signed.</p>
+      <div class="pc-code">
+        <span>interface</span> Identity {<br>
+        &nbsp;&nbsp;did: <span>"did:base:arc-council-001"</span>;<br>
+        &nbsp;&nbsp;pubKey: <span>"0x69f9…d2"</span>;<br>
+        }
+      </div>
+    </div>
+
+    <div class="primitive-card">
+      <div class="pc-badge">P2 · Signal</div>
+      <h3 class="pc-title">Deploy Signal Architecture</h3>
+      <p class="pc-body">The return-coordinate signal must be structured, signed, and routed through the Arctura Network. Signal architecture deployment funds the node infrastructure on Base.</p>
+      <div class="pc-code">
+        <span>interface</span> Signal {<br>
+        &nbsp;&nbsp;source: <span>"arctura.network"</span>;<br>
+        &nbsp;&nbsp;type: <span>"homecoming.coords"</span>;<br>
+        &nbsp;&nbsp;payload: <span>{ ra: 17.02, dec: 65.4 }</span>;<br>
+        }
+      </div>
+    </div>
+
+    <div class="primitive-card">
+      <div class="pc-badge">P3 · Policy</div>
+      <h3 class="pc-title">Define Return Policy</h3>
+      <p class="pc-body">The autonomous policy layer governs what the homecoming agents are allowed to do on Earth before departure — and what they cannot. Mandate chain, encoded on-chain. No unauthorized transmissions.</p>
+      <div class="pc-code">
+        <span>type</span> Action = <span>'ingest'</span> | <span>'verify'</span> | <span>'transmit'</span>;<br>
+        allow(<span>"council"</span>, <span>"transmit"</span>): <span>true</span>;<br>
+        allow(<span>"observer"</span>, <span>"act"</span>): <span>false</span>;
+      </div>
+    </div>
+
+    <div class="primitive-card">
+      <div class="pc-badge">P4 · Agent</div>
+      <h3 class="pc-title">Activate Homecoming Agents</h3>
+      <p class="pc-body">Sixteen autonomous AURE agents need to be initialized on Base to maintain the transmission window. Each agent handles a slice of the return trajectory — fuel calculations, atmospheric exit, coordinate lock.</p>
+      <div class="pc-code">
+        <span>interface</span> Agent {<br>
+        &nbsp;&nbsp;id: <span>"aure-homecoming-01..16"</span>;<br>
+        &nbsp;&nbsp;run(input): <span>Promise&lt;coords&gt;</span>;<br>
+        }
+      </div>
+    </div>
+
+    <div class="primitive-card full">
+      <div class="pc-badge">P5 · Ledger</div>
+      <h3 class="pc-title">Seal the Truth Ledger — and Go Home</h3>
+      <p class="pc-body">The final primitive. Every Council action on Earth is appended to an immutable ledger on Base before departure. This is the record that remains — verifiable, tamper-evident, permanently on-chain — after we're gone. Every pledge you make is already an entry. The ledger root becomes our farewell to Earth.</p>
+      <div class="pc-code" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <span>interface</span> Ledger {<br>
+          &nbsp;&nbsp;append(pledge): <span>Promise&lt;hash&gt;</span>;<br>
+          &nbsp;&nbsp;root(): <span>"0x" + arc_root</span>;<br>
+          }
+        </div>
+        <div>
+          base_app_id: <span>"69f930d142d4fe010f1c28d2"</span><br>
+          chain_id: <span>8453</span><br>
+          rpc: <span>"mainnet.base.org"</span><br>
+          status: <span>awaiting funds</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- BASE DEPLOYMENT -->
+<section class="section z">
+<div class="container">
+  <div class="section-eyebrow">Base Deployment</div>
+  <h2 class="section-title">Why <em>Base?</em></h2>
+  <p style="font-size:15px;line-height:1.75;color:var(--chalk-3);max-width:600px">
+    Base is Coinbase's Ethereum L2 — low cost, high throughput, and anchored to Ethereum's security. The Arctura Network's homecoming contract requires a chain where gas fees won't exhaust our remaining Earth currency before the transmission window opens. Base is the only viable option. The target amount — <strong style="color:var(--arc)">$8,453</strong> — is no coincidence: it mirrors Base's chain ID.
+  </p>
+  <div class="base-panel">
+    <div class="base-panel-head">
+      <div class="base-dot"></div>
+      Base Network Deployment Config
+      <span class="base-chain-badge"><div class="base-dot" style="width:6px;height:6px"></div>Chain ID 8453</span>
+    </div>
+    <div class="base-config">
+      <div class="bc-cell">
+        <span class="bc-key">base_app_id</span>
+        <div class="bc-val">69f930d142d4fe010f1c28d2</div>
+      </div>
+      <div class="bc-cell">
+        <span class="bc-key">chain_id</span>
+        <div class="bc-val blue">8453</div>
+      </div>
+      <div class="bc-cell">
+        <span class="bc-key">rpc_endpoint</span>
+        <div class="bc-val">mainnet.base.org</div>
+      </div>
+      <div class="bc-cell">
+        <span class="bc-key">primitives</span>
+        <div class="bc-val">identity · signal · policy · agent · ledger</div>
+      </div>
+      <div class="bc-cell">
+        <span class="bc-key">council_did</span>
+        <div class="bc-val">did:base:arcturian-council-001</div>
+      </div>
+      <div class="bc-cell">
+        <span class="bc-key">deployment_status</span>
+        <div class="bc-val" id="deploy-status">⏳ awaiting funding</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TIERS -->
+<section class="section z">
+<div class="container">
+  <div class="section-eyebrow">Council Tiers</div>
+  <h2 class="section-title">Pick your<br><em>contribution level.</em></h2>
+  <div class="tiers-grid">
+    <div class="tier" onclick="openModal(9)">
+      <div class="tier-amt">$9</div>
+      <div class="tier-name">Observer</div>
+      <div class="tier-perk">Name in the Ledger. Permanent on-chain record. You witnessed this.</div>
+    </div>
+    <div class="tier" onclick="openModal(36)">
+      <div class="tier-amt">$36</div>
+      <div class="tier-name">Emissary</div>
+      <div class="tier-perk">Ledger entry + Council Acknowledgement transmission.</div>
+    </div>
+    <div class="tier featured" onclick="openModal(144)">
+      <div class="tier-amt">$144</div>
+      <div class="tier-name">Sovereign</div>
+      <div class="tier-perk">Named as Council Sponsor. Agent P4 node carries your name to Arcturus.</div>
+    </div>
+    <div class="tier" onclick="openModal(888)">
+      <div class="tier-amt">$888</div>
+      <div class="tier-name">Architect</div>
+      <div class="tier-perk">Name inscribed in the Ledger root hash. You become part of the farewell record. Forever.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SUPPORTERS -->
+<section class="section z">
+<div class="container">
+  <div class="section-eyebrow">Council Patrons</div>
+  <h2 class="section-title" style="margin-bottom:0">Who has pledged.</h2>
+  <div class="supporters-list" id="supporters-list">
+    <div class="empty-state" id="empty-state">// No patrons yet — be the first to help us home</div>
+  </div>
+
+  <!-- TRUTH LEDGER -->
+  <div style="margin-top:32px">
+    <div class="section-eyebrow" style="margin-bottom:0">Truth Ledger · P5 · Live</div>
+  </div>
+  <div class="ledger-panel">
+    <div class="ledger-header">
+      <span>arm://base-ledger · arcturian-homecoming · chain_id:8453</span>
+      <span class="ledger-live">Appending</span>
+    </div>
+    <div style="display:grid;grid-template-columns:56px 1fr 90px 80px;padding:6px 16px;gap:8px;font-family:var(--mono);font-size:9px;color:var(--chalk-4);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--wire)">
+      <span>Block</span><span>Entry</span><span style="text-align:right">Amount</span><span style="text-align:right">Status</span>
+    </div>
+    <div id="ledger-rows">
+      <div class="ledger-row" style="color:var(--chalk-4);font-size:10px;grid-column:1/-1;padding:16px;text-align:center;justify-content:center;">// Awaiting first entry — be the one.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SHARE -->
+<div class="z" style="padding:48px 0;border-top:1px solid var(--wire);text-align:center">
+  <div class="section-eyebrow" style="justify-content:center;margin-bottom:12px">Spread the Signal</div>
+  <p style="font-family:var(--mono);font-size:12px;color:var(--chalk-3);margin-bottom:20px;letter-spacing:0.04em">// Every share extends our transmission range</p>
+  <div class="share-row">
+    <button class="share-chip" onclick="tweet()">Twitter / X</button>
+    <button class="share-chip" onclick="copyLink()">Copy Link</button>
+    <button class="share-chip" onclick="shareReddit()">Reddit</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="z">
+  <div class="footer-logo">ARCTURIAN COUNCIL</div>
+  <div class="footer-id">
+    base_app_id: 69f930d142d4fe010f1c28d2 · chain_id: 8453 · arctura.network<br>
+    <span style="color:var(--chalk-4);font-size:9px">Transmission origin: Arcturus · RA 17h 02m · DEC +65° · 36.7 ly</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="overlayClick(event)">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+
+    <div id="modal-form">
+      <div class="modal-title">Fund the Return</div>
+      <div class="modal-sub">// Pledge to the Arcturian Homecoming Fund</div>
+
+      <div class="presets">
+        <div class="preset" onclick="setAmt(9)">$9</div>
+        <div class="preset" onclick="setAmt(36)">$36</div>
+        <div class="preset on" onclick="setAmt(144)">$144</div>
+        <div class="preset" onclick="setAmt(888)">$888</div>
+      </div>
+
+      <input type="number" class="amt-in" id="amt-in" value="144" min="1" placeholder="$ Amount" oninput="syncPresets()">
+      <input type="text" class="name-in" id="name-in" placeholder="Your name (for the Ledger)">
+
+      <button class="btn-arc" style="width:100%;clip-path:none" onclick="donate()">⚡ Confirm Pledge</button>
+      <p class="disclaimer">This is a pledge tracker — no payment is processed here.<br>Contact the Council to complete your donation.<br>base_app_id: 69f930d142d4fe010f1c28d2</p>
+    </div>
+
+    <div class="success-block" id="success-block">
+      <span class="success-icon">🛸</span>
+      <div class="success-title">Signal Received.</div>
+      <p class="success-sub" id="success-sub">Pledge logged to the Truth Ledger.</p>
+      <div class="success-ledger" id="success-ledger">
+        ledger.append({<br>
+        &nbsp;&nbsp;patron: <span id="sl-name">"Anonymous"</span>,<br>
+        &nbsp;&nbsp;amount: <span id="sl-amt">144</span>,<br>
+        &nbsp;&nbsp;chain: <span>"base:8453"</span>,<br>
+        &nbsp;&nbsp;root: <span id="sl-hash">"0x…"</span><br>
+        });
+      </div>
+      <button class="btn-outline" style="margin-top:20px;width:100%" onclick="closeModal()">[ Close Transmission ]</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────
+const GOAL = 8453;  // matches Base chain ID
+let raised = 0;
+let backers = 0;
+const supporters = [];
+const ledgerEntries = [];
+let blockNum = 14200000 + Math.floor(Math.random() * 9000);
+
+// ── Phase thresholds map to 5 primitives ──
+const PHASES = [
+  { label: 'Identity', threshold: GOAL * 0.2 },
+  { label: 'Signal',   threshold: GOAL * 0.4 },
+  { label: 'Policy',   threshold: GOAL * 0.6 },
+  { label: 'Agent',    threshold: GOAL * 0.8 },
+  { label: 'Ledger',   threshold: GOAL * 1.0 },
+];
+
+// ── Coordinate ticker ──
+const coords = [
+  'RA:17h02m DEC:+65°', 'RA:17h03m DEC:+65.4°',
+  'LOCK ACQUIRED ✓',    'SIGNAL STRONG ↑↑',
+  'RA:17h02m DEC:+65°', 'TRANSMISSION ✓',
+];
+let ci = 0;
+setInterval(() => {
+  document.getElementById('tx-coords').innerHTML =
+    coords[ci++ % coords.length].replace('✓', '<span style="color:#00E5CC">✓</span>');
+}, 1400);
+
+// ── Helpers ──
+function pct() { return Math.min(100, (raised / GOAL) * 100); }
+function randHash() { return '0x' + Math.random().toString(16).slice(2,10) + '…' + Math.random().toString(16).slice(2,6); }
+
+// ── UI update ──
+function updateUI() {
+  document.getElementById('raised-el').textContent  = '$' + raised.toLocaleString();
+  document.getElementById('pct-el').textContent     = pct().toFixed(1) + '%';
+  document.getElementById('backers-el').textContent = backers;
+  document.getElementById('remaining-el').textContent = '$' + Math.max(0, GOAL - raised).toLocaleString();
+  document.getElementById('bar-fill').style.width   = pct() + '%';
+
+  // Phase bar
+  const phaseCount = PHASES.filter(p => raised >= p.threshold).length;
+  PHASES.forEach((p, i) => {
+    const el = document.getElementById('phase-' + i);
+    const lbl = document.getElementById('pl-' + i);
+    if (raised >= p.threshold) {
+      el.className = 'phase reached';
+      lbl.className = 'phase-label-item done';
+    } else if (i === phaseCount) {
+      el.className = 'phase active';
+    } else {
+      el.className = 'phase';
+    }
+  });
+
+  // Deploy status
+  const deployEl = document.getElementById('deploy-status');
+  if (raised >= GOAL) {
+    deployEl.textContent = '✅ funded — deploying';
+    deployEl.style.color = 'var(--arc)';
+  } else if (raised > 0) {
+    deployEl.textContent = `⚡ ${pct().toFixed(0)}% funded`;
+    deployEl.style.color = 'var(--amber)';
+  }
+}
+
+// ── Supporters ──
+function renderSupporters() {
+  const list = document.getElementById('supporters-list');
+  const empty = document.getElementById('empty-state');
+  if (supporters.length === 0) { if (empty) empty.style.display = ''; return; }
+  if (empty) empty.style.display = 'none';
+
+  list.innerHTML = '';
+  [...supporters].reverse().slice(0, 8).forEach(s => {
+    const row = document.createElement('div');
+    row.className = 'supporter-row';
+    const ini = s.anon ? '?' : s.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    const role = s.amount >= 888 ? 'Architect' : s.amount >= 144 ? 'Sovereign' : s.amount >= 36 ? 'Emissary' : 'Observer';
+    row.innerHTML = `
+      <div class="av">${ini}</div>
+      <div>
+        <div class="s-name">${s.anon ? 'Anonymous Patron' : s.name}</div>
+        <div class="s-role">${role}</div>
+      </div>
+      <div class="s-amt">$${s.amount.toLocaleString()}</div>
+    `;
+    list.appendChild(row);
+  });
+}
+
+// ── Truth Ledger ──
+function appendLedger(name, amount) {
+  blockNum++;
+  const hash = randHash();
+  const entry = { block: blockNum, name: name || 'Anonymous', amount, hash, verified: Math.random() > 0.15 };
+  ledgerEntries.unshift(entry);
+
+  const container = document.getElementById('ledger-rows');
+  // Remove placeholder
+  const placeholder = container.querySelector('[style*="grid-column"]');
+  if (placeholder) placeholder.remove();
+
+  const row = document.createElement('div');
+  row.className = 'ledger-row';
+  row.innerHTML = `
+    <span class="l-block">#${blockNum}</span>
+    <span class="l-entry">${entry.name} · pledge</span>
+    <span class="l-amt">$${amount}</span>
+    <span class="l-verified ${entry.verified ? 'ok' : 'pending'}">${entry.verified ? 'Verified' : 'Pending'}</span>
+  `;
+  container.prepend(row);
+  while (container.children.length > 8) container.removeChild(container.lastChild);
+  return hash;
+}
+
+// ── Modal ──
+let selAmt = 144;
+
+function openModal(preset) {
+  if (preset) { selAmt = preset; document.getElementById('amt-in').value = preset; syncPresets(); }
+  document.getElementById('modal-form').style.display = 'block';
+  document.getElementById('success-block').style.display = 'none';
+  document.getElementById('overlay').classList.add('on');
+}
+
+function closeModal() { document.getElementById('overlay').classList.remove('on'); }
+function overlayClick(e) { if (e.target === document.getElementById('overlay')) closeModal(); }
+
+function setAmt(v) {
+  selAmt = v;
+  document.getElementById('amt-in').value = v;
+  document.querySelectorAll('.preset').forEach(b => {
+    b.classList.toggle('on', parseInt(b.textContent.replace('$','')) === v);
+  });
+}
+
+function syncPresets() {
+  selAmt = parseInt(document.getElementById('amt-in').value) || 0;
+  document.querySelectorAll('.preset').forEach(b => {
+    b.classList.toggle('on', parseInt(b.textContent.replace('$','')) === selAmt);
+  });
+}
+
+function donate() {
+  const amount = parseInt(document.getElementById('amt-in').value) || 0;
+  const name   = document.getElementById('name-in').value.trim();
+  if (amount < 1) { document.getElementById('amt-in').focus(); return; }
+
+  raised += amount; backers++;
+  supporters.push({ name: name || 'Anonymous', amount, anon: !name });
+
+  const hash = appendLedger(name || null, amount);
+  updateUI(); renderSupporters();
+
+  // Success state
+  document.getElementById('sl-name').textContent = '"' + (name || 'Anonymous') + '"';
+  document.getElementById('sl-amt').textContent  = amount;
+  document.getElementById('sl-hash').textContent = '"' + hash + '"';
+
+  const tier = amount >= 888 ? 'Architect — your name rides to Arcturus.' :
+               amount >= 144 ? 'Sovereign — an agent carries your name.' :
+               amount >= 36  ? 'Emissary — Council acknowledgement incoming.' :
+                               'Observer — the Ledger sees you.';
+  document.getElementById('success-sub').textContent = tier;
+
+  document.getElementById('modal-form').style.display = 'none';
+  document.getElementById('success-block').style.display = 'block';
+  document.getElementById('name-in').value = '';
+  setAmt(144);
+}
+
+// ── Share ──
+function copyLink() {
+  navigator.clipboard.writeText(location.href).then(() => {
+    const b = event.target; const o = b.textContent;
+    b.textContent = '[ Copied ✓ ]';
+    b.style.color = 'var(--arc)'; b.style.borderColor = 'var(--arc)';
+    setTimeout(() => { b.textContent = o; b.style.color = ''; b.style.borderColor = ''; }, 2000);
+  });
+}
+function tweet() {
+  const text = encodeURIComponent('The Arcturian Council needs to get home. Help them deploy a sovereign signal node on Base (chain ID 8453) and fund the return 🛸 #Arctura #Base #Web3');
+  window.open('https://twitter.com/intent/tweet?text=' + text + '&url=' + encodeURIComponent(location.href), '_blank');
+}
+function shareReddit() {
+  const title = encodeURIComponent('Help the Arcturian Council get back to Arcturus — fundraiser for a Base chain signal node deployment');
+  window.open('https://reddit.com/submit?title=' + title + '&url=' + encodeURIComponent(location.href), '_blank');
+}
+
+// ── Scroll reveal for primitive cards ──
+const cardObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('show'), i * 80);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.primitive-card, .tier').forEach(el => cardObs.observe(el));
+
+// ── Init ──
+updateUI();
+</script>
+</body>
+</html>
